@@ -1,0 +1,698 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<script>document.documentElement.classList.add('js')</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[Имя Фамилия] — психолог в [городе]</title>
+<meta name="description" content="[Имя Фамилия] — психолог, [город]. Запись через форму на странице.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="[Имя Фамилия] — психолог в [городе]">
+<meta property="og:description" content="Запись через форму на странице.">
+<meta property="og:image" content="media/hero-16x9.jpg">
+<meta property="og:locale" content="ru_RU">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300&family=Jost:wght@300;400;500&family=Martian+Mono:wght@400&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "[Имя Фамилия] — психолог",
+  "description": "[чем занимается специалист — заполняет психолог]",
+  "areaServed": "[город]",
+  "telephone": "[телефон]",
+  "email": "[почта]",
+  "address": { "@type": "PostalAddress", "addressLocality": "[город]", "streetAddress": "[адрес]" },
+  "openingHours": "[дни и время приёма]",
+  "priceRange": "[диапазон цен]"
+}
+</script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  :root {
+    --ink: #0C0E10; --paper: #F3F0EA; --dim: #9AA0A6; --warm: #C89A63; --deep: #14181C;
+    --line: rgba(243,240,234,.14);
+
+    --dur-hover: 120ms;
+    --dur-ui: 200ms;
+    --dur-modal: 280ms;
+    --dur-reveal: 500ms;
+    --dur-hero: 700ms;
+    --stagger: 80ms;
+    --dur-ui-out: 160ms;
+    --ease-ui: cubic-bezier(0.165, 0.84, 0.44, 1);
+    --ease-scene: cubic-bezier(0.4, 0, 0.2, 1);
+    --ease-move: cubic-bezier(0.645, 0.045, 0.355, 1);
+    --rise: 24px;
+    --press: 0.96;
+
+    --loop-swap: 9s;
+    --loop-hint: 3.4s;
+    --loop-zoom: 14s;
+  }
+  body {
+    margin: 0; color: var(--paper); font-family: 'Jost', system-ui, sans-serif; font-weight: 300;
+    font-size: 18px; line-height: 1.7; overflow-x: hidden;
+    background:
+      radial-gradient(120% 78% at 12% -8%, rgba(200,154,99,.10) 0%, transparent 58%),
+      radial-gradient(95% 65% at 88% 104%, rgba(120,150,180,.10) 0%, transparent 55%),
+      var(--ink);
+  }
+  img, video { display: block; max-width: 100%; }
+  h1, h2, h3 { font-family: 'Fraunces', Georgia, serif; font-weight: 300; letter-spacing: -.02em; margin: 0 0 18px; }
+  h2 { font-size: clamp(30px, 4.6vw, 64px); line-height: 1.04; }
+  h3 { font-size: 23px; }
+  p { margin: 0 0 16px; }
+  em.i { font-style: italic; color: var(--warm); }
+  a { color: inherit; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 44px; position: relative; z-index: 2; }
+  .mono { font: 400 10px/1 'Martian Mono', monospace; letter-spacing: .18em; text-transform: uppercase; color: var(--warm); }
+  .lead { color: var(--dim); max-width: 54ch; }
+  .slot { color: var(--dim); font-style: italic; }
+  .grain { position: fixed; inset: 0; z-index: 80; pointer-events: none; opacity: .42; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='150' height='150' filter='url(%23n)' opacity='.4'/%3E%3C/svg%3E"); }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 12px; cursor: pointer; font-family: inherit;
+    font-size: 15px; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; border: 0;
+    background: var(--paper); color: var(--ink); border-radius: 0; padding: 17px 32px;
+    transition: background var(--dur-hover) var(--ease-ui), color var(--dur-hover) var(--ease-ui), letter-spacing var(--dur-ui) var(--ease-ui);
+  }
+  .btn:hover { background: var(--warm); color: var(--ink); letter-spacing: .14em; }
+  .btn:active { transform: scale(var(--press)); }
+  .btn.line { background: transparent; color: var(--paper); box-shadow: inset 0 0 0 1px rgba(243,240,234,.32); }
+  .btn.line:hover { background: var(--paper); color: var(--ink); }
+
+  .js .rv { opacity: 0; transform: translateY(var(--rise));
+    transition: opacity var(--dur-reveal) var(--ease-scene), transform var(--dur-reveal) var(--ease-scene);
+    transition-delay: calc(var(--i, 0) * var(--stagger)); }
+  .js .rv.is-in { opacity: 1; transform: none; }
+
+  header { position: fixed; inset: 0 0 auto 0; z-index: 50; mix-blend-mode: difference; }
+  header .in { display: flex; align-items: center; gap: 28px; padding: 22px 44px; }
+  header .brand { font-family: 'Fraunces', serif; font-size: 18px; text-decoration: none; }
+  header nav { margin-left: auto; display: flex; gap: 24px; }
+  header nav a { color: #fff; text-decoration: none; font-size: 14px; letter-spacing: .06em;
+    transition: opacity var(--dur-hover) var(--ease-ui); }
+  header nav a:hover { opacity: .6; }
+
+  .hero { height: 100vh; overflow: clip; display: grid; place-items: center; }
+  .hero .shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero .film { opacity: 0; transition: opacity var(--dur-hero) var(--ease-scene); }
+  .hero.is-live .film { opacity: 1; }
+  .hero .veil { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(12,14,16,.74), rgba(12,14,16,.38) 45%, rgba(12,14,16,.9)); }
+  .hero .inner { position: relative; z-index: 2; text-align: center; padding: 0 24px; }
+  .hero h1 { font-size: clamp(42px, 7.6vw, 108px); line-height: .98; margin: 18px 0 22px; }
+  .hero h1 span { display: block; overflow: hidden; }
+  .hero h1 span i { display: block; font-style: inherit; animation: rise var(--dur-hero) var(--ease-scene) both; }
+  .hero h1 span:nth-child(1) i { animation-delay: 150ms; }
+  .hero h1 span:nth-child(2) i { animation-delay: 230ms; }
+  @keyframes rise { from { transform: translateY(104%); } }
+  .hero .acts { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 30px; }
+  .hero .facts { display: flex; gap: 34px; justify-content: center; flex-wrap: wrap; margin-top: 44px; }
+  .hero .facts div { text-align: center; }
+  .hero .facts b { display: block; font-family: 'Fraunces', serif; font-weight: 300; font-size: 22px; margin-top: 8px; }
+  .hero .hint { position: absolute; bottom: 34px; left: 50%; transform: translateX(-50%); z-index: 2;
+    animation: pulse var(--loop-hint) ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: .35; } }
+
+  .asks { padding: 120px 0 110px; }
+  .asks .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); margin-top: 44px; }
+  .asks article { background: var(--ink); padding: 34px 30px 40px; }
+  .asks article b { font: 400 10px/1 'Martian Mono', monospace; letter-spacing: .2em; color: var(--warm); }
+  .asks article h3 { margin: 14px 0 10px; font-size: 21px; }
+  .asks article p { margin: 0; color: var(--dim); font-size: 16px; }
+
+  .scrub { height: 300vh; position: relative; }
+  .scrub .sticky { position: sticky; top: 0; height: 100vh; overflow: clip; display: grid; place-items: center; }
+  .scrub .shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .scrub .film { opacity: 0; transition: opacity var(--dur-modal) var(--ease-scene); }
+  .scrub.is-live .film { opacity: 1; }
+  .scrub .veil { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(12,14,16,.9) 10%, rgba(12,14,16,.3)); }
+  .scrub .inner { position: relative; z-index: 2; width: 100%; }
+  .scrub .cap { max-width: 42ch; }
+  .scrub .bar { height: 2px; background: rgba(243,240,234,.2); margin-top: 30px; max-width: 380px; }
+  .scrub .bar i { display: block; height: 100%; width: 0; background: var(--warm); }
+
+  .steps { height: 400vh; position: relative; background: var(--deep); }
+  .steps .sticky { position: sticky; top: 0; height: 100vh; display: grid; grid-template-columns: .95fr 1.05fr; align-items: center; gap: 56px; }
+  .steps .left { padding-left: 44px; }
+  .steps ol { list-style: none; margin: 0; padding: 0; }
+  .steps li { padding: 20px 0; border-top: 1px solid var(--line); opacity: .3; transition: opacity var(--dur-modal) var(--ease-scene); }
+  .steps li.on { opacity: 1; }
+  .steps li b { font: 400 10px/1 'Martian Mono', monospace; letter-spacing: .2em; color: var(--warm); }
+  .steps li h3 { margin: 10px 0 8px; font-size: clamp(22px, 2.8vw, 38px); font-weight: 300; }
+  .steps li p { margin: 0; color: var(--dim); font-size: 15.5px; max-width: 42ch; }
+  .steps .stage { position: relative; height: 74vh; margin-right: 44px; overflow: hidden; background: #0A0C0E; }
+  .steps .stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .js .steps .stage img {
+    clip-path: inset(0 0 100% 0); transform: scale(1.1);
+    transition: clip-path var(--dur-modal) var(--ease-scene), transform var(--dur-hero) var(--ease-scene);
+  }
+  .js .steps .stage img.on { clip-path: inset(0 0 0 0); transform: scale(1); }
+
+  .about { padding: 130px 0; }
+  .about .grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 56px; align-items: start; }
+  .about .portrait { position: relative; aspect-ratio: 4/5; background:
+      repeating-linear-gradient(135deg, rgba(243,240,234,.05) 0 12px, transparent 12px 24px), #101418;
+    display: grid; place-items: center; text-align: center; padding: 30px; }
+  .about .portrait p { margin: 0; color: var(--dim); font-size: 14px; max-width: 26ch; }
+  .about dl { display: grid; grid-template-columns: auto 1fr; gap: 14px 26px; margin: 30px 0 0; }
+  .about dt { font: 400 10px/1.6 'Martian Mono', monospace; letter-spacing: .18em; text-transform: uppercase; color: var(--warm); }
+  .about dd { margin: 0; color: var(--dim); }
+
+  .swap { padding: 0 0 120px; }
+  .swap .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 54px; align-items: center; }
+  .swap .frame { position: relative; overflow: hidden; }
+  .swap .frame img { width: 100%; aspect-ratio: 4/5; object-fit: cover; }
+  .swap .frame img + img { position: absolute; inset: 0; opacity: 1; }
+  .js .swap .frame img + img {
+    opacity: 0; transition: opacity var(--dur-modal) var(--ease-scene);
+    animation: fade var(--loop-swap) var(--ease-scene) infinite alternate;
+  }
+  @keyframes fade { 0%, 42% { opacity: 0; } 58%, 100% { opacity: 1; } }
+  @media (hover: hover) and (pointer: fine) {
+    .js .swap .frame:hover img + img { animation: none; opacity: 1; }
+  }
+
+  .gal { padding: 0 0 120px; }
+  .gal .rail { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 30px 44px 22px; }
+  .gal figure { flex: 0 0 clamp(240px, 30vw, 400px); scroll-snap-align: center; margin: 0; }
+  .gal figure img { width: 100%; aspect-ratio: 3/4; object-fit: cover; filter: grayscale(.5) brightness(.85);
+    transition: filter var(--dur-ui) var(--ease-ui), transform var(--dur-ui) var(--ease-ui); }
+  .gal figure:hover img { filter: none; transform: scale(1.02); }
+  .gal figcaption { margin-top: 12px; }
+
+  .modes { padding: 0 0 120px; }
+  .modes .tabs { display: flex; gap: 10px; flex-wrap: wrap; margin: 26px 0 30px; }
+  .modes .tab {
+    border: 0; cursor: pointer; font-family: inherit; font-size: 14px; letter-spacing: .1em; text-transform: uppercase;
+    background: transparent; color: var(--dim); padding: 12px 22px; box-shadow: inset 0 0 0 1px rgba(243,240,234,.2);
+    transition: color var(--dur-hover) var(--ease-ui), box-shadow var(--dur-hover) var(--ease-ui), background var(--dur-hover) var(--ease-ui);
+  }
+  .modes .tab[aria-selected="true"] { color: var(--ink); background: var(--paper); }
+  .modes .panel { display: grid; grid-template-columns: 1.1fr .9fr; gap: 44px; align-items: center; }
+  .modes .panel img { width: 100%; aspect-ratio: 5/4; object-fit: cover; view-transition-name: modeshot; }
+  .modes .panel .price { font-family: 'Fraunces', serif; font-size: 44px; margin: 12px 0 6px; }
+  .modes table { width: 100%; border-collapse: collapse; margin-top: 56px; }
+  .modes th, .modes td { text-align: left; padding: 18px 0; border-top: 1px solid var(--line); font-weight: 300; }
+  .modes th { font: 400 10px/1 'Martian Mono', monospace; letter-spacing: .18em; text-transform: uppercase; color: var(--warm); }
+  .modes td:last-child, .modes th:last-child { text-align: right; }
+
+  .words { padding: 0 0 120px; }
+  .words .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 40px; }
+  .words blockquote { margin: 0; padding: 34px 30px; border: 1px solid var(--line); min-height: 220px;
+    display: flex; flex-direction: column; justify-content: space-between; }
+  .words blockquote p { color: var(--dim); font-style: italic; margin: 0; }
+  .words blockquote footer { font: 400 10px/1 'Martian Mono', monospace; letter-spacing: .18em; text-transform: uppercase; color: var(--warm); }
+
+  .faq { padding: 0 0 110px; }
+  .faq details { border-top: 1px solid var(--line); }
+  .faq details:last-of-type { border-bottom: 1px solid var(--line); }
+  .faq summary { list-style: none; cursor: pointer; padding: 26px 0; display: flex; gap: 20px; align-items: center;
+    font-family: 'Fraunces', serif; font-size: clamp(20px, 2.2vw, 28px); font-weight: 300; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary i { margin-left: auto; font-style: normal; color: var(--warm); font-size: 26px;
+    transition: transform var(--dur-ui) var(--ease-ui); }
+  .faq details[open] summary i { transform: rotate(45deg); }
+  .faq .body { padding: 0 0 26px; color: var(--dim); max-width: 64ch; }
+
+  .book { position: relative; padding: 130px 0 140px; overflow: clip; }
+  .book img.bgshot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .26;
+    transform: scale(1.14); transition: transform var(--loop-zoom) linear; }
+  .book.is-in img.bgshot { transform: scale(1); }
+  .book .veil { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(12,14,16,.86), rgba(12,14,16,.94)); }
+  .book .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+  .book label { display: block; font: 400 10px/1 'Martian Mono', monospace; letter-spacing: .18em; text-transform: uppercase; color: var(--dim); margin-bottom: 10px; }
+  .book input, .book select {
+    width: 100%; font-family: inherit; font-size: 16px; color: var(--paper); background: transparent;
+    border: 0; border-bottom: 1px solid rgba(243,240,234,.28); padding: 12px 0;
+    transition: border-color var(--dur-hover) var(--ease-ui);
+  }
+  .book input:focus, .book select:focus { outline: none; border-bottom-color: var(--warm); }
+  .book select option { color: var(--ink); }
+  .book .field { margin-bottom: 20px; }
+  .book .status { min-height: 22px; font-size: 15px; color: var(--warm); }
+
+  .note { padding: 0 0 90px; }
+  .note .in { border: 1px solid var(--line); padding: 30px 34px; max-width: 72ch; }
+  .note p { margin: 0; color: var(--dim); font-size: 15px; }
+  .note p + p { margin-top: 12px; }
+
+  footer { padding: 34px 0 50px; color: var(--dim); font-size: 14px; }
+  footer .in { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 26px; }
+
+  @media (max-width: 960px) {
+    .wrap { padding: 0 20px; }
+    header .in { padding: 16px 20px; }
+    header nav { display: none; }
+    .steps { height: auto; }
+    .steps .sticky { position: static; height: auto; grid-template-columns: 1fr; padding: 60px 0; }
+    .scrub { height: 260vh; }
+    .steps .left { padding: 0 20px; }
+    .steps .stage { height: 56vh; margin: 24px 20px 0; }
+    .steps li { opacity: 1; }
+    .js .steps .stage img { clip-path: none; transform: none; opacity: 0; transition: opacity var(--dur-modal) var(--ease-scene); }
+    .js .steps .stage img.on { opacity: 1; }
+    .asks .grid, .words .grid { grid-template-columns: 1fr; }
+    .swap .grid, .modes .panel, .book .grid, .about .grid { grid-template-columns: 1fr; gap: 30px; }
+    .gal .rail { padding: 24px 20px 22px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .js .rv { opacity: 1; transform: none; }
+    .js .steps .stage img { clip-path: none; transform: none; opacity: 1; }
+    .js .swap .frame img + img { opacity: 1; }
+    .hero .film, .scrub .film { display: none; }
+    .book img.bgshot { transform: none; }
+    .steps, .scrub { height: auto; }
+    .steps .sticky, .scrub .sticky { position: static; height: auto; }
+    .steps li { opacity: 1; }
+  }
+  @media print {
+    header, video, .grain { display: none; }
+    body { background: #fff; color: #000; }
+    .steps, .scrub { height: auto; }
+  }
+</style>
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+
+<header>
+  <div class="in">
+    <a class="brand" href="#top">[Имя Фамилия]</a>
+    <nav>
+      <a href="#asks">С чем обращаются</a>
+      <a href="#steps">Как проходит</a>
+      <a href="#about">Обо мне</a>
+      <a href="#modes">Форматы</a>
+      <a href="#faq">Вопросы</a>
+      <a href="#book">Записаться</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <picture class="poster">
+    <source media="(max-width: 768px)" srcset="media/hero-9x16.jpg">
+    <img class="shot" src="media/hero-16x9.jpg" alt="Небо с медленными облаками" width="1280" height="720" loading="eager" fetchpriority="high" decoding="async">
+  </picture>
+  <video class="shot film" muted loop playsinline preload="none" aria-hidden="true" data-ambient
+         poster="media/hero-16x9.jpg"
+         data-webm-desktop="media/hero-16x9.webm" data-mp4-desktop="media/hero-16x9.mp4"
+         data-webm-mobile="media/hero-9x16.webm" data-mp4-mobile="media/hero-9x16.mp4"></video>
+  <div class="veil"></div>
+  <div class="inner">
+    <p class="mono">психолог · [город] · [форматы работы]</p>
+    <h1><span><i>Разговор,</i></span><span><i>в котором <em class="i">слышно себя</em></i></span></h1>
+    <p class="lead" style="margin-inline:auto">[подводка — одна-две фразы от психолога]</p>
+    <div class="acts">
+      <a class="btn" href="#book">Записаться</a>
+      <a class="btn line" href="#steps">Как проходит</a>
+    </div>
+    <div class="facts">
+      <div><span class="mono">практика</span><b>[стаж]</b></div>
+      <div><span class="mono">метод</span><b>[метод]</b></div>
+      <div><span class="mono">встреча</span><b>[длительность]</b></div>
+    </div>
+  </div>
+  <span class="mono hint">крутите вниз</span>
+</section>
+
+<section class="asks" id="asks">
+  <div class="wrap">
+    <p class="mono rv">с чем обращаются</p>
+    <h2 class="rv" style="--i:1">Поводы прийти</h2>
+    <p class="lead rv" style="--i:2">Перечень заполняет специалист — на странице не появится ни
+       одного запроса, которого он не назвал.</p>
+    <div class="grid">
+      <article class="rv"><b>01</b><h3 class="slot">[запрос]</h3><p>[короткое пояснение — заполняет психолог]</p></article>
+      <article class="rv" style="--i:1"><b>02</b><h3 class="slot">[запрос]</h3><p>[короткое пояснение — заполняет психолог]</p></article>
+      <article class="rv" style="--i:2"><b>03</b><h3 class="slot">[запрос]</h3><p>[короткое пояснение — заполняет психолог]</p></article>
+      <article class="rv"><b>04</b><h3 class="slot">[запрос]</h3><p>[короткое пояснение — заполняет психолог]</p></article>
+      <article class="rv" style="--i:1"><b>05</b><h3 class="slot">[запрос]</h3><p>[короткое пояснение — заполняет психолог]</p></article>
+      <article class="rv" style="--i:2"><b>06</b><h3 class="slot">[запрос]</h3><p>[короткое пояснение — заполняет психолог]</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="scrub" data-hero>
+  <div class="sticky">
+    <picture>
+      <source media="(max-width: 768px)" srcset="media/scrub-9x16.jpg">
+      <img class="shot" src="media/scrub-16x9.jpg" alt="Ночное небо со звёздами над деревом" width="1280" height="720" loading="lazy" decoding="async">
+    </picture>
+    <video class="shot film" muted playsinline disablepictureinpicture aria-hidden="true"
+           poster="media/scrub-16x9.jpg"
+           data-src="media/scrub-16x9.mp4" data-src-mobile="media/scrub-9x16.mp4"></video>
+    <div class="veil"></div>
+    <div class="inner">
+      <div class="wrap">
+        <p class="mono">пауза</p>
+        <div class="cap">
+          <h2>Место, где можно <em class="i">не спешить</em></h2>
+          <p class="lead">[фраза психолога о том, как он смотрит на работу — заполняется во входе]</p>
+        </div>
+        <div class="bar"><i></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="steps" id="steps">
+  <div class="sticky">
+    <div class="left">
+      <p class="mono">как проходит</p>
+      <ol>
+        <li class="on"><b>шаг 01</b><h3>Заявка</h3><p>[что происходит после заявки — заполняет психолог]</p></li>
+        <li><b>шаг 02</b><h3>Первая встреча</h3><p>[что происходит на первой встрече — заполняет психолог]</p></li>
+        <li><b>шаг 03</b><h3>Работа</h3><p>[частота и формат встреч — заполняет психолог]</p></li>
+        <li><b>шаг 04</b><h3>Завершение</h3><p>[как заканчивается работа — заполняет психолог]</p></li>
+      </ol>
+    </div>
+    <div class="stage">
+      <img class="on" src="media/desk.jpg" alt="Блокнот и чашка на деревянном столе" width="960" height="642" loading="lazy" decoding="async">
+      <img src="media/chair-light.jpg" alt="Кресло у большого окна со светлыми шторами" width="1024" height="684" loading="lazy">
+      <img src="media/room-dark.jpg" alt="Комната с диваном и тёплой лампой" width="1024" height="684" loading="lazy">
+      <img src="media/path.jpg" alt="Тропа в осеннем лесу" width="960" height="720" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="grid">
+      <div class="portrait rv">
+        <p>Здесь встанет портрет специалиста. Чужое лицо на это место не ставится.</p>
+      </div>
+      <div>
+        <p class="mono rv">обо мне</p>
+        <h2 class="rv" style="--i:1">[Имя Фамилия]</h2>
+        <p class="lead rv" style="--i:2">[рассказ о себе — заполняет психолог]</p>
+        <dl class="rv" style="--i:2">
+          <dt>образование</dt><dd class="slot">[образование]</dd>
+          <dt>метод</dt><dd class="slot">[метод работы]</dd>
+          <dt>практика</dt><dd class="slot">[стаж]</dd>
+          <dt>супервизия</dt><dd class="slot">[супервизия и личная терапия]</dd>
+          <dt>языки</dt><dd class="slot">[языки]</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="swap">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <p class="mono rv">кабинет</p>
+        <h2 class="rv" style="--i:1">Одно место,<br><em class="i">два состояния</em></h2>
+        <p class="lead rv" style="--i:2">Кадры сменяют друг друга по циклу в девять секунд.
+           Наведите мышь — останется второй. Здесь стоят временные снимки со свободной лицензией:
+           на их месте встанут два кадра одного места, утром и вечером.</p>
+      </div>
+      <div class="frame rv" style="--i:1">
+        <img src="media/chair-light.jpg" alt="Кресло у окна при дневном свете" width="1024" height="684" loading="lazy">
+        <img src="media/chair-dark.jpg" alt="Кресло в комнате при вечернем свете" width="1024" height="682" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="gal">
+  <div class="wrap">
+    <p class="mono rv">лента кадров</p>
+    <h2 class="rv" style="--i:1">Здесь встанут ваши снимки</h2>
+    <p class="lead rv" style="--i:2">Лента листается и цепляется за кадр. Пока в ней временные
+       снимки со свободной лицензией — они не показывают кабинет и ничего о практике не
+       утверждают.</p>
+  </div>
+  <div class="rail">
+    <figure><img src="media/room-dark.jpg" alt="Комната с диваном и тёплой лампой" width="1024" height="684" loading="lazy"><figcaption class="mono">[подпись]</figcaption></figure>
+    <figure><img src="media/chair-plant.jpg" alt="Деревянное кресло у окна рядом с растением" width="1024" height="728" loading="lazy"><figcaption class="mono">[подпись]</figcaption></figure>
+    <figure><img src="media/desk.jpg" alt="Блокнот и чашка на деревянном столе" width="960" height="642" loading="lazy"><figcaption class="mono">[подпись]</figcaption></figure>
+    <figure><img src="media/chair-light.jpg" alt="Кресло у большого окна со светлыми шторами" width="1024" height="684" loading="lazy"><figcaption class="mono">[подпись]</figcaption></figure>
+    <figure><img src="media/path.jpg" alt="Тропа в осеннем лесу" width="960" height="720" loading="lazy"><figcaption class="mono">[подпись]</figcaption></figure>
+  </div>
+</section>
+
+<section class="modes" id="modes">
+  <div class="wrap">
+    <p class="mono rv">форматы и цены</p>
+    <h2 class="rv" style="--i:1">Как можно встретиться</h2>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" data-mode="0">Формат 1</button>
+      <button class="tab" role="tab" aria-selected="false" data-mode="1">Формат 2</button>
+      <button class="tab" role="tab" aria-selected="false" data-mode="2">Формат 3</button>
+    </div>
+    <div class="panel" id="panel">
+      <img src="media/desk.jpg" alt="Блокнот и чашка на деревянном столе" width="960" height="642" loading="lazy">
+      <div>
+        <h3 id="mtitle" class="slot">[название формата]</h3>
+        <div class="price" id="mprice">[цена]</div>
+        <p class="mono" id="mmeta">встреча [длительность] · [как проходит]</p>
+        <p class="lead" id="mtext">[описание формата — заполняет психолог]</p>
+        <a class="btn" href="#book">Записаться</a>
+      </div>
+    </div>
+    <table>
+      <thead><tr><th scope="col">формат</th><th scope="col">длительность</th><th scope="col">стоимость</th></tr></thead>
+      <tbody>
+        <tr><td class="slot">[название формата]</td><td class="slot">[длительность]</td><td class="slot">[цена]</td></tr>
+        <tr><td class="slot">[название формата]</td><td class="slot">[длительность]</td><td class="slot">[цена]</td></tr>
+        <tr><td class="slot">[название формата]</td><td class="slot">[длительность]</td><td class="slot">[цена]</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="words">
+  <div class="wrap">
+    <p class="mono rv">отзывы</p>
+    <h2 class="rv" style="--i:1">Слова тех, кто уже приходил</h2>
+    <p class="lead rv" style="--i:2">Слоты пустые намеренно. Сюда идут только настоящие отзывы и
+       только с согласия автора — придуманных здесь не будет.</p>
+    <div class="grid">
+      <blockquote class="rv"><p>[отзыв]</p><footer>[кто, с согласия автора]</footer></blockquote>
+      <blockquote class="rv" style="--i:1"><p>[отзыв]</p><footer>[кто, с согласия автора]</footer></blockquote>
+      <blockquote class="rv" style="--i:2"><p>[отзыв]</p><footer>[кто, с согласия автора]</footer></blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="wrap" style="max-width:900px">
+    <p class="mono rv">вопросы</p>
+    <h2 class="rv" style="--i:1">Что обычно спрашивают</h2>
+    <details open><summary>Сколько длится встреча? <i>+</i></summary><div class="body">[ответ психолога]</div></details>
+    <details><summary>Как понять, что подходит именно этот специалист? <i>+</i></summary><div class="body">[ответ психолога]</div></details>
+    <details><summary>Что если я не смогу прийти? <i>+</i></summary><div class="body">[правила переноса]</div></details>
+    <details><summary>Всё сказанное останется между нами? <i>+</i></summary><div class="body">[ответ о конфиденциальности и её границах]</div></details>
+    <details><summary>Как оплатить встречу? <i>+</i></summary><div class="body">[способы оплаты]</div></details>
+  </div>
+</section>
+
+<section class="book" id="book">
+  <img class="bgshot" src="media/path.jpg" alt="Тропа в осеннем лесу" width="960" height="720" loading="lazy">
+  <div class="veil"></div>
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <p class="mono">запись</p>
+        <h2>Договоримся о времени</h2>
+        <p class="lead">Ответ приходит в течение [срок ответа]. Нужны только имя и способ связи.</p>
+        <form id="form">
+          <div class="field"><label for="nm">Как к вам обращаться</label><input id="nm" type="text" placeholder="[имя]" required></div>
+          <div class="field"><label for="ct">Телефон или почта</label><input id="ct" type="text" placeholder="[способ связи]" required></div>
+          <div class="field"><label for="fm">Формат</label><select id="fm"><option>[формат 1]</option><option>[формат 2]</option><option>[формат 3]</option><option>Пока не решил</option></select></div>
+          <p class="status" id="status" role="status"></p>
+          <button class="btn" type="submit">Отправить</button>
+        </form>
+      </div>
+      <aside>
+        <p class="mono">контакты</p>
+        <p><a href="tel:">[телефон]</a><br><a href="mailto:">[почта]</a><br>[мессенджер]</p>
+        <p class="mono" style="margin-top:26px">кабинет</p>
+        <p class="lead">[город], [адрес]<br>[как найти]</p>
+        <p class="mono" style="margin-top:26px">часы</p>
+        <p class="lead">[дни и время приёма]</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="note">
+  <div class="wrap">
+    <div class="in">
+      <p>Всё в квадратных скобках заполняет специалист. Сервис не придумывает за него ни цен,
+         ни стажа, ни отзывов, ни адреса: чего нет во входе — то остаётся плейсхолдером.</p>
+      <p>Снимки и ролики на странице — свободные лицензии CC0, они декорация и не показывают
+         кабинет. Форма приёма заявок пока никуда не отправляет: нужен адрес приёмника.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap in">
+    <span>[Имя Фамилия] — психолог, [город]</span>
+    <span>[год] · [согласие на обработку данных]</span>
+  </div>
+</footer>
+
+<script>
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const watch = new IntersectionObserver((es, o) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('is-in');
+    o.unobserve(e.target);
+  }), { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
+  document.querySelectorAll('.rv, .book').forEach((el) => watch.observe(el));
+
+  (() => {
+    const s = document.querySelector('[data-hero]');
+    const v = s && s.querySelector('video');
+    if (!s || !v || still) return;
+    const bar = s.querySelector('.bar i');
+    let target = 0, shown = -1, frame = 0;
+    const progress = () => {
+      const run = s.offsetHeight - innerHeight;
+      return run <= 0 ? 0 : Math.min(1, Math.max(0, -s.getBoundingClientRect().top / run));
+    };
+    const draw = () => {
+      frame = 0;
+      const dur = v.duration;
+      if (!Number.isFinite(dur) || dur === 0) return;
+      const next = shown < 0 ? target : shown + (target - shown) * .16;
+      if (Math.abs(next - target) < .002) { shown = target; } else { shown = next; frame = requestAnimationFrame(draw); }
+      v.currentTime = shown * dur;
+    };
+    const tick = () => {
+      target = progress();
+      if (bar) bar.style.width = (target * 100).toFixed(1) + '%';
+      if (!frame) frame = requestAnimationFrame(draw);
+    };
+    v.addEventListener('loadeddata', () => { s.classList.add('is-live'); tick(); }, { once: true });
+    const src = matchMedia('(max-width: 768px)').matches && v.dataset.srcMobile ? v.dataset.srcMobile : v.dataset.src;
+    const load = () => {
+      if (v.dataset.loaded) return;
+      v.dataset.loaded = '1';
+      if (location.protocol === 'file:') { v.src = src; return; }
+      fetch(src).then((r) => (r.ok ? r.blob() : Promise.reject(r.status)))
+        .then((b) => { v.src = URL.createObjectURL(b); })
+        .catch(() => { v.src = src; });
+    };
+    new IntersectionObserver((es, o) => es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      load();
+      o.disconnect();
+    }), { rootMargin: '300px 0px' }).observe(s);
+    const unlock = () => { const p = v.play(); if (p && p.then) p.then(() => v.pause()).catch(() => {}); };
+    addEventListener('pointerdown', unlock, { once: true, passive: true });
+    addEventListener('touchstart', unlock, { once: true, passive: true });
+    addEventListener('scroll', tick, { passive: true });
+    addEventListener('resize', tick, { passive: true });
+    tick();
+  })();
+
+  (() => {
+    const els = [].slice.call(document.querySelectorAll('[data-ambient]'));
+    if (!els.length || still) return;
+    const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+    const kind = () => (matchMedia('(max-width: 768px)').matches ? 'mobile' : 'desktop');
+    const attach = (v) => {
+      const k = kind();
+      if (v.dataset.loaded === k) return;
+      while (v.firstChild) v.removeChild(v.firstChild);
+      [['video/webm', v.dataset['webm' + cap(k)]], ['video/mp4', v.dataset['mp4' + cap(k)]]].forEach((p) => {
+        if (!p[1]) return;
+        const source = document.createElement('source');
+        source.type = p[0]; source.src = p[1];
+        v.appendChild(source);
+      });
+      v.dataset.loaded = k;
+      v.load();
+    };
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      const v = e.target;
+      if (e.isIntersecting) {
+        attach(v);
+        const p = v.play();
+        if (p && p.catch) p.catch(() => {});
+        v.closest('section').classList.add('is-live');
+      } else if (v.dataset.loaded) { v.pause(); }
+    }), { rootMargin: '200px 0px', threshold: .01 });
+    els.forEach((v) => io.observe(v));
+  })();
+
+  (() => {
+    const steps = document.querySelector('.steps');
+    if (!steps || still) return;
+    const items = steps.querySelectorAll('li');
+    const shots = steps.querySelectorAll('.stage img');
+    addEventListener('scroll', () => {
+      const r = steps.getBoundingClientRect();
+      const total = r.height - innerHeight;
+      if (total <= 0) return;
+      const p = Math.min(.999, Math.max(0, -r.top / total));
+      const i = Math.floor(p * items.length);
+      items.forEach((s, k) => s.classList.toggle('on', k === i));
+      shots.forEach((s, k) => s.classList.toggle('on', k <= i));
+    }, { passive: true });
+  })();
+
+  const modes = [
+    { t: '[название формата]', p: '[цена]', m: 'встреча [длительность] · [как проходит]',
+      x: '[описание формата — заполняет психолог]',
+      img: 'media/desk.jpg', a: 'Блокнот и чашка на деревянном столе' },
+    { t: '[название формата]', p: '[цена]', m: 'встреча [длительность] · [как проходит]',
+      x: '[описание формата — заполняет психолог]',
+      img: 'media/room-dark.jpg', a: 'Комната с диваном и тёплой лампой' },
+    { t: '[название формата]', p: '[цена]', m: 'встреча [длительность] · [как проходит]',
+      x: '[описание формата — заполняет психолог]',
+      img: 'media/room-light.jpg', a: 'Светлая комната с диваном и низким столом' }
+  ];
+  const panel = document.getElementById('panel');
+  if (panel) {
+    const apply = (n) => {
+      const m = modes[n];
+      const shot = panel.querySelector('img');
+      shot.src = m.img;
+      shot.alt = m.a;
+      document.getElementById('mtitle').textContent = m.t;
+      document.getElementById('mprice').textContent = m.p;
+      document.getElementById('mmeta').textContent = m.m;
+      document.getElementById('mtext').textContent = m.x;
+    };
+    document.querySelectorAll('.tab').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach((x) => x.setAttribute('aria-selected', 'false'));
+      b.setAttribute('aria-selected', 'true');
+      const n = Number(b.dataset.mode);
+      if (document.startViewTransition && !still) document.startViewTransition(() => apply(n));
+      else apply(n);
+    }));
+  }
+
+  const form = document.getElementById('form');
+  const status = document.getElementById('status');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const nm = document.getElementById('nm'), ct = document.getElementById('ct');
+    if (!nm.value.trim() || !ct.value.trim()) {
+      status.textContent = 'Заполните имя и способ связи.';
+      (nm.value.trim() ? ct : nm).focus();
+      return;
+    }
+    status.textContent = 'Форма ещё не подключена: укажите, куда отправлять заявки.';
+  });
+</script>
+</body>
+</html>
